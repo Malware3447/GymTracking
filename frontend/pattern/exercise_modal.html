@@ -1,0 +1,274 @@
+<div
+  class="export-wrapper"
+  style="
+    width: 375px;
+    min-height: 812px;
+    position: relative;
+    font-family: var(--font-family-body);
+    background-color: var(--background);
+  "
+>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Geist:wght@100;200;300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:wght@100;200;300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=PT+Serif:wght@400;700&family=Roboto+Slab:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Shantell+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <html>
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Add Exercise</title>
+      <style>
+        :root {
+          --background: #050508;
+          --card: #15151a;
+          --input-bg: #1c1c21;
+          --text-main: #ffffff;
+          --text-muted: #8e8e93;
+          --primary: #007aff;
+          --chip-bg: #2c2c2e;
+          --chip-active: #0a84ff;
+          --radius-lg: 20px;
+          --radius-md: 12px;
+          --radius-sm: 8px;
+        }
+
+        * {
+          box-sizing: border-box;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .export-wrapper {
+          margin: 0;
+          padding: 0;
+          font-family:
+            -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+            Arial, sans-serif;
+          background-color: var(--background);
+          color: var(--text-main);
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        /* Modal Backdrop Simulation */
+        .modal-backdrop {
+          width: 100%;
+          height: 100%;
+          padding: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: radial-gradient(
+            circle at top right,
+            #1a1a2e 0%,
+            var(--background) 40%
+          );
+        }
+
+        .modal-card {
+          width: 100%;
+          max-width: 360px;
+          background-color: var(--card);
+          border-radius: var(--radius-lg);
+          padding: 24px;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+          from {
+            transform: translateY(20px);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        /* Header */
+        .modal-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 24px;
+        }
+
+        .modal-title {
+          font-size: 20px;
+          font-weight: 700;
+          margin: 0;
+        }
+
+        .close-btn {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background-color: var(--chip-bg);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          color: var(--text-muted);
+          transition: 0.2s;
+        }
+
+        /* Form Elements */
+        .label {
+          font-size: 11px;
+          font-weight: 700;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-bottom: 8px;
+          display: block;
+        }
+
+        .input-field {
+          width: 100%;
+          background-color: var(--input-bg);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          border-radius: var(--radius-sm);
+          padding: 16px;
+          color: var(--text-main);
+          font-size: 15px;
+          margin-bottom: 24px;
+          outline: none;
+        }
+
+        .input-field::placeholder {
+          color: #52525b;
+        }
+
+        /* Suggestions */
+        .suggestions-grid {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-bottom: 32px;
+        }
+
+        .chip {
+          padding: 10px 16px;
+          background-color: var(--chip-bg);
+          border-radius: 20px;
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--text-muted);
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+
+        .chip.active {
+          background-color: rgba(0, 122, 255, 0.2);
+          color: var(--primary);
+          border-color: rgba(0, 122, 255, 0.3);
+        }
+
+        /* Button */
+        .start-btn {
+          width: 100%;
+          background-color: var(--primary);
+          color: white;
+          border: none;
+          border-radius: var(--radius-md);
+          padding: 16px;
+          font-size: 16px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(0, 122, 255, 0.25);
+        }
+      </style>
+    </head>
+    <body>
+      <div class="modal-backdrop">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2 class="modal-title">Add Exercise</h2>
+            <div class="close-btn" data-media-type="banani-button">
+              <iconify-icon
+                icon="lucide:x"
+                style="font-size: 16px"
+              ></iconify-icon>
+            </div>
+          </div>
+
+          <div>
+            <span class="label">Name</span>
+            <div
+              class="input-field"
+              style="display: flex; align-items: center; color: #52525b"
+            >
+              e.g. Deadlift
+            </div>
+          </div>
+
+          <div>
+            <span class="label">Suggestions</span>
+            <div class="suggestions-grid">
+              <div class="chip active" data-media-type="banani-button">
+                Compound
+              </div>
+              <div class="chip" data-media-type="banani-button">Chest</div>
+              <div class="chip" data-media-type="banani-button">Back</div>
+              <div class="chip" data-media-type="banani-button">Legs</div>
+              <div class="chip" data-media-type="banani-button">Squat</div>
+            </div>
+          </div>
+
+          <button class="start-btn" data-media-type="banani-button">
+            Start
+            <iconify-icon
+              icon="lucide:arrow-right"
+              style="font-size: 18px"
+            ></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+      <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    </body>
+  </html>
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  <style>
+    :root {
+      --background: #0b0f14;
+      --foreground: #e6f0f6;
+      --border: #00000014;
+      --input: #0f1720;
+      --primary: #0a7bff;
+      --primary-foreground: #ffffff;
+      --secondary: #11161a;
+      --secondary-foreground: #c7d7e3;
+      --muted: #0c1216;
+      --muted-foreground: #8b98a3;
+      --success: #16a34a;
+      --success-foreground: #ffffff;
+      --accent: #00c0ff;
+      --accent-foreground: #041425;
+      --destructive: #ef4444;
+      --destructive-foreground: #ffffff;
+      --warning: #f59e0b;
+      --warning-foreground: #081015;
+      --card: #0e1419;
+      --card-foreground: #ddebf8;
+      --sidebar: #081018;
+      --sidebar-foreground: #9fb6c9;
+      --sidebar-primary: #07203a;
+      --sidebar-primary-foreground: #aee1ff;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --font-family-body: Inter;
+    }
+  </style>
+</div>

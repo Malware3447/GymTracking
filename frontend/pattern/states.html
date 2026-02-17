@@ -1,0 +1,559 @@
+<div
+  class="export-wrapper"
+  style="
+    width: 375px;
+    min-height: 812px;
+    position: relative;
+    font-family: var(--font-family-body);
+    background-color: var(--background);
+  "
+>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Geist:wght@100;200;300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:wght@100;200;300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=PT+Serif:wght@400;700&family=Roboto+Slab:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Shantell+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <html>
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=375, initial-scale=1.0" />
+      <title>Statistics</title>
+      <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+      <style>
+        :root {
+          --background: #0b0f19;
+          --foreground: #ffffff;
+          --card: #1c222d;
+          --card-foreground: #ffffff;
+          --primary: #007aff;
+          --primary-foreground: #ffffff;
+          --secondary: #252b36;
+          --secondary-foreground: #ffffff;
+          --muted: #1c222d;
+          --muted-foreground: #94a3b8;
+          --accent: #007aff;
+          --accent-foreground: #ffffff;
+          --border: #2d3748;
+          --radius-sm: 8px;
+          --radius-md: 12px;
+          --radius-lg: 16px;
+          --radius-xl: 24px;
+          --font-family-body:
+            -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+            Arial, sans-serif;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        .export-wrapper {
+          margin: 0;
+          padding: 0;
+          background-color: var(--background);
+          color: var(--foreground);
+          font-family: var(--font-family-body);
+          display: flex;
+          flex-direction: column;
+          height: 100vh;
+          max-height: 812px;
+          overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+          padding: 24px 20px 16px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .header-title {
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+        }
+
+        /* Content */
+        .content {
+          flex: 1;
+          padding: 0 20px 100px;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+        }
+
+        /* Exercise Selector */
+        .exercise-selector {
+          background-color: var(--card);
+          border-radius: var(--radius-lg);
+          padding: 12px 16px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .selector-label {
+          font-size: 14px;
+          color: var(--muted-foreground);
+        }
+
+        .selector-value {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--primary);
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        /* Graph Container */
+        .graph-card {
+          background-color: var(--card);
+          border-radius: var(--radius-lg);
+          padding: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          position: relative;
+        }
+
+        .graph-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          margin-bottom: 20px;
+        }
+
+        .graph-title {
+          font-size: 14px;
+          color: var(--muted-foreground);
+          margin-bottom: 4px;
+        }
+
+        .graph-value {
+          font-size: 28px;
+          font-weight: 700;
+          color: var(--foreground);
+        }
+
+        .trend-badge {
+          font-size: 14px;
+          font-weight: 600;
+          color: #34c759;
+          background-color: rgba(52, 199, 89, 0.1);
+          padding: 4px 8px;
+          border-radius: var(--radius-sm);
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        /* SVG Graph */
+        .chart-container {
+          width: 100%;
+          height: 180px;
+          position: relative;
+        }
+
+        .chart-svg {
+          width: 100%;
+          height: 100%;
+          overflow: visible;
+        }
+
+        .chart-line {
+          fill: none;
+          stroke: var(--primary);
+          stroke-width: 3;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          filter: drop-shadow(0 4px 6px rgba(0, 122, 255, 0.3));
+        }
+
+        .chart-area {
+          fill: url(#gradient);
+          opacity: 0.2;
+        }
+
+        .chart-grid line {
+          stroke: rgba(255, 255, 255, 0.05);
+          stroke-width: 1;
+        }
+
+        .chart-labels {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 12px;
+          font-size: 12px;
+          color: var(--muted-foreground);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        .stat-card {
+          background-color: rgba(255, 255, 255, 0.03);
+          padding: 16px;
+          border-radius: var(--radius-lg);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-label {
+          font-size: 13px;
+          color: var(--muted-foreground);
+          margin-bottom: 8px;
+        }
+
+        .stat-value {
+          font-size: 20px;
+          font-weight: 700;
+          color: var(--foreground);
+        }
+
+        .stat-sub {
+          font-size: 12px;
+          color: var(--primary);
+          margin-top: 4px;
+        }
+
+        /* History List Mock */
+        .history-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 12px 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .history-date {
+          font-size: 14px;
+          color: var(--muted-foreground);
+        }
+
+        .history-res {
+          font-size: 15px;
+          font-weight: 600;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          background-color: rgba(11, 15, 25, 0.9);
+          backdrop-filter: blur(12px);
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          height: 80px;
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          z-index: 100;
+          padding-bottom: 20px;
+        }
+
+        .nav-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          opacity: 0.5;
+          width: 60px;
+        }
+
+        .nav-item.active {
+          opacity: 1;
+        }
+
+        .nav-item.active .nav-icon {
+          color: var(--primary);
+        }
+
+        .nav-icon {
+          font-size: 24px;
+          color: var(--foreground);
+        }
+      </style>
+    </head>
+    <body>
+      <header class="header">
+        <div class="header-title">Statistics</div>
+        <div
+          style="
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <iconify-icon
+            icon="lucide:more-horizontal"
+            style="color: var(--foreground)"
+          ></iconify-icon>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Exercise Selector -->
+        <div class="exercise-selector" data-media-type="banani-button">
+          <span class="selector-label">Exercise</span>
+          <div class="selector-value">
+            Bench Press
+            <iconify-icon
+              icon="lucide:chevron-down"
+              style="font-size: 16px; opacity: 0.7"
+            ></iconify-icon>
+          </div>
+        </div>
+
+        <!-- Main Chart Card -->
+        <div class="graph-card">
+          <div class="graph-header">
+            <div>
+              <div class="graph-title">Estimated 1RM</div>
+              <div class="graph-value">105 kg</div>
+            </div>
+            <div class="trend-badge">
+              <iconify-icon
+                icon="lucide:trending-up"
+                style="font-size: 16px"
+              ></iconify-icon>
+              +12%
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <svg
+              class="chart-svg"
+              viewBox="0 0 300 150"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop
+                    offset="0%"
+                    stop-color="#007aff"
+                    stop-opacity="0.5"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#007aff"
+                    stop-opacity="0"
+                  ></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Grid Lines -->
+              <g class="chart-grid">
+                <line x1="0" y1="150" x2="300" y2="150"></line>
+                <line x1="0" y1="100" x2="300" y2="100"></line>
+                <line x1="0" y1="50" x2="300" y2="50"></line>
+                <line x1="0" y1="0" x2="300" y2="0"></line>
+              </g>
+
+              <!-- Area Under Curve -->
+              <path
+                class="chart-area"
+                d="M0,120 Q50,110 100,80 T200,50 T300,20 V150 H0 Z"
+              ></path>
+
+              <!-- The Line -->
+              <path
+                class="chart-line"
+                d="M0,120 Q50,110 100,80 T200,50 T300,20"
+              ></path>
+
+              <!-- Points -->
+              <circle
+                cx="0"
+                cy="120"
+                r="4"
+                fill="#007aff"
+                stroke="#1c222d"
+                stroke-width="2"
+              ></circle>
+              <circle
+                cx="100"
+                cy="80"
+                r="4"
+                fill="#007aff"
+                stroke="#1c222d"
+                stroke-width="2"
+              ></circle>
+              <circle
+                cx="200"
+                cy="50"
+                r="4"
+                fill="#007aff"
+                stroke="#1c222d"
+                stroke-width="2"
+              ></circle>
+              <circle
+                cx="300"
+                cy="20"
+                r="4"
+                fill="#007aff"
+                stroke="#1c222d"
+                stroke-width="2"
+              ></circle>
+            </svg>
+          </div>
+
+          <div class="chart-labels">
+            <span>Jan</span>
+            <span>Feb</span>
+            <span>Mar</span>
+            <span>Apr</span>
+            <span>May</span>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Personal Record</div>
+            <div class="stat-value">105 kg</div>
+            <div class="stat-sub">May 15, 2024</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Volume</div>
+            <div class="stat-value">12.5 T</div>
+            <div class="stat-sub">Last 30 days</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Sessions</div>
+            <div class="stat-value">24</div>
+            <div class="stat-sub">All time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Progression</div>
+            <div class="stat-value">+15 kg</div>
+            <div class="stat-sub" style="color: #34c759">Since start</div>
+          </div>
+        </div>
+
+        <!-- Recent History -->
+        <div style="margin-top: 8px">
+          <div
+            style="
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--muted-foreground);
+              margin-bottom: 12px;
+            "
+          >
+            Recent Sessions
+          </div>
+
+          <div class="history-item">
+            <div class="history-date">Yesterday</div>
+            <div class="history-res">100kg x 5</div>
+          </div>
+          <div class="history-item">
+            <div class="history-date">May 12</div>
+            <div class="history-res">95kg x 6</div>
+          </div>
+          <div class="history-item" style="border-bottom: none">
+            <div class="history-date">May 08</div>
+            <div class="history-res">95kg x 5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="bottom-nav">
+        <div class="nav-item active" data-media-type="banani-button">
+          <div
+            style="
+              width: 24px;
+              height: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <iconify-icon
+              icon="lucide:bar-chart-2"
+              class="nav-icon"
+              style="font-size: 24px"
+            ></iconify-icon>
+          </div>
+        </div>
+        <div class="nav-item" data-media-type="banani-button">
+          <div
+            style="
+              width: 24px;
+              height: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <iconify-icon
+              icon="lucide:plus-circle"
+              class="nav-icon"
+              style="font-size: 28px"
+            ></iconify-icon>
+          </div>
+        </div>
+        <div class="nav-item" data-media-type="banani-button">
+          <div
+            style="
+              width: 24px;
+              height: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <iconify-icon icon="lucide:user" class="nav-icon"></iconify-icon>
+          </div>
+        </div>
+      </nav>
+    </body>
+  </html>
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  <style>
+    :root {
+      --background: #0b0f19;
+      --foreground: #ffffff;
+      --border: #00000014;
+      --input: #0f141a;
+      --primary: #007aff;
+      --primary-foreground: #ffffff;
+      --secondary: #1c222d;
+      --secondary-foreground: #c7d1e6;
+      --muted: #0d1116;
+      --muted-foreground: #9aa6bb;
+      --success: #16a34a;
+      --success-foreground: #001b0a;
+      --accent: #66b2ff;
+      --accent-foreground: #001133;
+      --destructive: #ff3b30;
+      --destructive-foreground: #ffffff;
+      --warning: #ffcc00;
+      --warning-foreground: #111000;
+      --card: #12161c;
+      --card-foreground: #e6eefc;
+      --sidebar: #0f141a;
+      --sidebar-foreground: #cbd6e8;
+      --sidebar-primary: #072a63;
+      --sidebar-primary-foreground: #ffffff;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --font-family-body: Inter;
+    }
+  </style>
+</div>

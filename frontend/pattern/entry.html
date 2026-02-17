@@ -1,0 +1,495 @@
+<div
+  class="export-wrapper"
+  style="
+    width: 375px;
+    min-height: 812px;
+    position: relative;
+    font-family: var(--font-family-body);
+    background-color: var(--background);
+  "
+>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Geist:wght@100;200;300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:wght@100;200;300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=PT+Serif:wght@400;700&family=Roboto+Slab:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Shantell+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <html>
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Bench Press Log</title>
+      <style>
+        :root {
+          --background: #050508;
+          --card: #15151a;
+          --card-highlight: #1c1c21;
+          --primary: #007aff;
+          --primary-glow: rgba(0, 122, 255, 0.4);
+          --text-main: #ffffff;
+          --text-muted: #8e8e93;
+          --radius-lg: 16px;
+          --radius-md: 12px;
+          --radius-sm: 8px;
+          --nav-bg: #09090b;
+        }
+
+        * {
+          box-sizing: border-box;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .export-wrapper {
+          margin: 0;
+          padding: 0;
+          font-family:
+            -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+            Arial, sans-serif;
+          background-color: var(--background);
+          color: var(--text-main);
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          position: relative;
+        }
+
+        .content {
+          flex: 1;
+          padding: 24px;
+          padding-bottom: 100px; /* Space for bottom nav */
+          overflow-y: auto;
+        }
+
+        /* Header */
+        .header {
+          text-align: center;
+          margin-bottom: 40px;
+          padding-top: 20px;
+        }
+
+        .exercise-title {
+          font-size: 20px;
+          font-weight: 700;
+          margin: 0 0 4px 0;
+        }
+
+        .exercise-subtitle {
+          font-size: 13px;
+          color: var(--text-muted);
+          font-weight: 500;
+        }
+
+        /* Weight Display */
+        .weight-display {
+          text-align: center;
+          margin-bottom: 20px;
+        }
+
+        .weight-value {
+          font-size: 48px;
+          font-weight: 700;
+          letter-spacing: -1px;
+        }
+
+        .weight-unit {
+          font-size: 20px;
+          font-weight: 500;
+          color: var(--text-muted);
+          margin-left: 2px;
+        }
+
+        /* Ruler Visual */
+        .ruler-container {
+          position: relative;
+          height: 60px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin-bottom: 40px;
+          overflow: hidden;
+          mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 20%,
+            black 80%,
+            transparent
+          );
+          -webkit-mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 20%,
+            black 80%,
+            transparent
+          );
+        }
+
+        .tick {
+          width: 2px;
+          background-color: #2c2c2e;
+          border-radius: 2px;
+        }
+
+        .tick.sm {
+          height: 16px;
+        }
+        .tick.md {
+          height: 28px;
+          background-color: #3a3a3c;
+        }
+        .tick.lg {
+          height: 44px;
+          width: 4px;
+          background-color: var(--primary);
+          box-shadow: 0 0 15px var(--primary-glow);
+          z-index: 2;
+        }
+
+        /* Reps Counter */
+        .reps-container {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 24px;
+          margin-bottom: 40px;
+        }
+
+        .reps-btn {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background-color: var(--card-highlight);
+          border: none;
+          color: var(--text-main);
+          font-size: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+        }
+
+        .reps-display {
+          text-align: center;
+        }
+
+        .reps-count {
+          display: block;
+          font-size: 24px;
+          font-weight: 700;
+          line-height: 1;
+        }
+
+        .reps-label {
+          font-size: 11px;
+          color: var(--text-muted);
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-top: 4px;
+        }
+
+        /* Main Button */
+        .log-btn {
+          width: 100%;
+          background-color: var(--primary);
+          color: white;
+          border: none;
+          border-radius: var(--radius-md);
+          height: 56px;
+          font-size: 16px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          cursor: pointer;
+          box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
+          margin-bottom: 40px;
+        }
+
+        /* History Section */
+        .history-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 16px;
+          padding: 0 4px;
+        }
+
+        .history-title {
+          font-size: 16px;
+          font-weight: 700;
+        }
+
+        .history-subtitle {
+          font-size: 13px;
+          color: var(--text-muted);
+        }
+
+        .set-list {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .set-card {
+          background-color: var(--card-highlight);
+          border-radius: var(--radius-md);
+          padding: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .set-left {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .set-index {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background-color: rgba(0, 122, 255, 0.15);
+          color: var(--primary);
+          font-size: 12px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .set-details {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .weight-pill {
+          background-color: rgba(255, 255, 255, 0.05);
+          padding: 4px 8px;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          color: #60a5fa;
+        }
+
+        .reps-text {
+          font-size: 14px;
+          color: var(--text-muted);
+        }
+
+        .set-time {
+          font-size: 13px;
+          color: var(--text-muted);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 80px;
+          background-color: var(--background);
+          border-top: 1px solid rgba(255, 255, 255, 0.05);
+          display: flex;
+          justify-content: space-around;
+          align-items: center;
+          padding-bottom: 10px;
+          z-index: 100;
+        }
+
+        .nav-item {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 48px;
+          height: 48px;
+          color: var(--text-muted);
+          cursor: pointer;
+        }
+
+        .nav-item.active {
+          color: var(--primary);
+        }
+
+        .nav-btn-main {
+          width: 56px;
+          height: 56px;
+          border-radius: 50%;
+          background-color: rgba(0, 0, 0, 0);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--primary);
+          border: 2px solid rgba(0, 122, 255, 0.3);
+        }
+
+        .nav-btn-main iconify-icon {
+          filter: drop-shadow(0 0 8px rgba(0, 122, 255, 0.5));
+        }
+      </style>
+    </head>
+    <body>
+      <div class="content">
+        <div class="header">
+          <h1 class="exercise-title">Bench Press</h1>
+          <div class="exercise-subtitle">Chest • Barbell</div>
+        </div>
+
+        <div class="weight-display">
+          <span class="weight-value">80</span
+          ><span class="weight-unit">kg</span>
+        </div>
+
+        <!-- Decorative Ruler -->
+        <div class="ruler-container">
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick md"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick md"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick lg"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick md"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick md"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+          <div class="tick sm"></div>
+        </div>
+
+        <div class="reps-container">
+          <button class="reps-btn" data-media-type="banani-button">
+            <iconify-icon
+              icon="lucide:minus"
+              style="font-size: 20px"
+            ></iconify-icon>
+          </button>
+          <div class="reps-display">
+            <span class="reps-count">10</span>
+            <span class="reps-label">Reps</span>
+          </div>
+          <button class="reps-btn" data-media-type="banani-button">
+            <iconify-icon
+              icon="lucide:plus"
+              style="font-size: 20px"
+            ></iconify-icon>
+          </button>
+        </div>
+
+        <button class="log-btn" data-media-type="banani-button">Log Set</button>
+
+        <div class="history-section">
+          <div class="history-header">
+            <span class="history-title">Today's Sets</span>
+            <span class="history-subtitle">3 sets completed</span>
+          </div>
+
+          <div class="set-list">
+            <!-- Set 3 -->
+            <div class="set-card" data-media-type="banani-button">
+              <div class="set-left">
+                <div class="set-index">3</div>
+                <div class="set-details">
+                  <span class="weight-pill">80kg</span>
+                  <span class="reps-text">x 10 reps</span>
+                </div>
+              </div>
+              <div class="set-time">Just now</div>
+            </div>
+
+            <!-- Set 2 -->
+            <div class="set-card" data-media-type="banani-button">
+              <div class="set-left">
+                <div class="set-index">2</div>
+                <div class="set-details">
+                  <span class="weight-pill">80kg</span>
+                  <span class="reps-text">x 8 reps</span>
+                </div>
+              </div>
+              <div class="set-time">5m ago</div>
+            </div>
+
+            <!-- Set 1 (simulated partial visibility via scroll if needed, but showing full here) -->
+            <div class="set-card" data-media-type="banani-button">
+              <div class="set-left">
+                <div class="set-index">1</div>
+                <div class="set-details">
+                  <span class="weight-pill">75kg</span>
+                  <span class="reps-text">x 12 reps</span>
+                </div>
+              </div>
+              <div class="set-time">12m ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item" data-media-type="banani-button">
+          <iconify-icon
+            icon="lucide:bar-chart-2"
+            style="font-size: 24px"
+          ></iconify-icon>
+        </div>
+        <div class="nav-btn-main" data-media-type="banani-button">
+          <iconify-icon
+            icon="lucide:plus-circle"
+            style="font-size: 28px"
+          ></iconify-icon>
+        </div>
+        <div class="nav-item" data-media-type="banani-button">
+          <iconify-icon
+            icon="lucide:user"
+            style="font-size: 24px"
+          ></iconify-icon>
+        </div>
+      </div>
+
+      <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    </body>
+  </html>
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  <style>
+    :root {
+      --background: #0b0f14;
+      --foreground: #e6f0f6;
+      --border: #00000014;
+      --input: #0f1720;
+      --primary: #0a7bff;
+      --primary-foreground: #ffffff;
+      --secondary: #11161a;
+      --secondary-foreground: #c7d7e3;
+      --muted: #0c1216;
+      --muted-foreground: #8b98a3;
+      --success: #16a34a;
+      --success-foreground: #ffffff;
+      --accent: #00c0ff;
+      --accent-foreground: #041425;
+      --destructive: #ef4444;
+      --destructive-foreground: #ffffff;
+      --warning: #f59e0b;
+      --warning-foreground: #081015;
+      --card: #0e1419;
+      --card-foreground: #ddebf8;
+      --sidebar: #081018;
+      --sidebar-foreground: #9fb6c9;
+      --sidebar-primary: #07203a;
+      --sidebar-primary-foreground: #aee1ff;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --font-family-body: Inter;
+    }
+  </style>
+</div>
